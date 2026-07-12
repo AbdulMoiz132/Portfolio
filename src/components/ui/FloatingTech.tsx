@@ -238,7 +238,7 @@ export function FloatingTech() {
       </div>
 
       {/* floating name chips at the cursor (viewport-fixed) */}
-      <div className="pointer-events-none fixed inset-0 z-[105] hidden md:block">
+      <div className="pointer-events-none fixed inset-0 z-105 hidden md:block">
         <AnimatePresence>
           {tags.map((t) => (
             <span key={t.id} style={{ position: "fixed", left: t.x, top: t.y }} className="-translate-x-1/2 -translate-y-full">

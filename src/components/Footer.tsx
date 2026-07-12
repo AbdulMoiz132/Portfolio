@@ -20,7 +20,7 @@ export function Footer() {
             </p>
             <span className="relative inline-block font-display text-5xl font-bold tracking-tight text-foreground sm:text-7xl">
               Let&apos;s talk
-              <span className="absolute -bottom-2 left-0 h-[3px] w-full origin-right scale-x-0 bg-accent transition-transform duration-500 group-hover:origin-left group-hover:scale-x-100" />
+              <span className="absolute -bottom-2 left-0 h-0.75 w-full origin-right scale-x-0 bg-accent transition-transform duration-500 group-hover:origin-left group-hover:scale-x-100" />
             </span>
           </div>
           <ArrowUpRight

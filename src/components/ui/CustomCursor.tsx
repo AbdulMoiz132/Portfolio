@@ -58,7 +58,7 @@ export function CustomCursor() {
     <motion.div
       aria-hidden
       style={{ x: springX, y: springY }}
-      className="pointer-events-none fixed left-0 top-0 z-[95] hidden md:block"
+      className="pointer-events-none fixed left-0 top-0 z-95 hidden md:block"
     >
       <motion.div
         animate={{

@@ -36,7 +36,7 @@ export function Preloader() {
             duration: exitDuration,
             ease: [0.76, 0, 0.24, 1],
           }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-background"
+          className="fixed inset-0 z-100 flex items-center justify-center bg-background"
         >
           <div className="overflow-hidden">
             <div className="flex items-baseline gap-3 font-display text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
@@ -69,7 +69,7 @@ export function Preloader() {
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ delay: 0.5, duration: 1, ease: "easeInOut" }}
-              className="mt-4 h-[2px] origin-left bg-accent"
+              className="mt-4 h-0.5 origin-left bg-accent"
             />
           </div>
         </motion.div>

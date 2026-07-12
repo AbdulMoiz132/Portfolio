@@ -82,7 +82,7 @@ function ProjectCard({ project, i, total, progress }: CardProps) {
 
       {/* visual panel */}
       <div
-        className="hidden min-h-[220px] items-center justify-center rounded-xl md:flex"
+        className="hidden min-h-55 items-center justify-center rounded-xl md:flex"
         style={{ background: art.gradient }}
       >
         <span

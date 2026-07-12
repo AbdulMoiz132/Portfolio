@@ -36,13 +36,13 @@ export function Hero() {
         aria-hidden
         animate={{ x: [0, 60, -20, 0], y: [0, -40, 30, 0] }}
         transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-accent/[0.06] blur-3xl"
+        className="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-accent/6 blur-3xl"
       />
       <motion.div
         aria-hidden
         animate={{ x: [0, -50, 30, 0], y: [0, 50, -30, 0] }}
         transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -right-24 bottom-1/4 h-80 w-80 rounded-full bg-accent/[0.05] blur-3xl"
+        className="pointer-events-none absolute -right-24 bottom-1/4 h-80 w-80 rounded-full bg-accent/5 blur-3xl"
       />
 
       <div className="relative mx-auto grid min-h-screen max-w-6xl grid-cols-1 items-center gap-12 px-6 py-28 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
@@ -158,7 +158,7 @@ export function Hero() {
         {/* right: static portrait. The cutout's margins are already
             transparent; a bottom fade to the page color melts the hard
             jeans cut-off into the background. */}
-        <div className="relative mx-auto w-full max-w-[440px] lg:max-w-none">
+        <div className="relative mx-auto w-full max-w-110 lg:max-w-none">
           <Image
             src={portrait}
             alt="Abdul Moiz"
@@ -168,7 +168,7 @@ export function Hero() {
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-background to-transparent"
           />
         </div>
       </div>

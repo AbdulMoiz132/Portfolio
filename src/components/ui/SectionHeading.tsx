@@ -28,7 +28,7 @@ export function SectionHeading({ title, index, label, className }: SectionHeadin
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
-            className="h-[2px] w-10 origin-left bg-accent"
+            className="h-0.5 w-10 origin-left bg-accent"
           />
           {label}
         </span>

@@ -10,7 +10,7 @@ type P = { x: number; y: number };
 
 function Kbd({ children }: { children: ReactNode }) {
   return (
-    <kbd className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded border border-border bg-surface px-1 font-sans text-[10px] font-medium text-foreground/80 shadow-[0_1px_0_rgba(0,0,0,0.5)]">
+    <kbd className="inline-flex h-4.5 min-w-4.5 items-center justify-center rounded border border-border bg-surface px-1 font-sans text-[10px] font-medium text-foreground/80 shadow-[0_1px_0_rgba(0,0,0,0.5)]">
       {children}
     </kbd>
   );
@@ -173,7 +173,7 @@ export function SnakeArena({ active, onExit }: { active: boolean; onExit: () => 
   const f = food.current;
 
   return (
-    <div className="fixed inset-0 z-[100]">
+    <div className="fixed inset-0 z-100">
       <div className="absolute inset-0 bg-background/45" />
 
       {/* food */}
