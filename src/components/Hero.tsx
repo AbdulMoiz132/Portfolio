@@ -45,41 +45,56 @@ export function Hero() {
         className="pointer-events-none absolute -right-24 bottom-1/4 h-80 w-80 rounded-full bg-accent/5 blur-3xl"
       />
 
-      <div className="relative mx-auto grid min-h-screen max-w-6xl grid-cols-1 items-center gap-12 px-6 py-28 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
-        {/* left: copy */}
+      <div className="relative mx-auto grid min-h-dvh max-w-6xl grid-cols-[auto_1fr] items-center gap-x-5 gap-y-10 px-6 py-24 sm:grid-cols-1 sm:gap-12 sm:py-28 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+        {/* name: letter-by-letter mask reveal. Vertical beside the portrait
+            on phone; normal horizontal heading from sm upward. */}
+        <motion.h1
+          style={{ y: copyY, opacity: copyOpacity }}
+          aria-label={NAME}
+          className="col-start-1 row-start-1 [writing-mode:vertical-rl] font-display text-5xl font-bold leading-[1.05] tracking-tight text-foreground sm:order-1 sm:col-start-auto sm:row-start-auto sm:[writing-mode:horizontal-tb] sm:text-7xl lg:col-start-1 lg:row-start-1 lg:text-[5rem]"
+        >
+          <span aria-hidden className="block overflow-hidden pb-2">
+            {NAME.split("").map((ch, i) => (
+              <motion.span
+                key={i}
+                initial={{ y: "110%" }}
+                animate={{ y: 0 }}
+                transition={{
+                  duration: 0.65,
+                  delay: INTRO_DELAY + 0.1 + i * 0.035,
+                  ease,
+                }}
+                className="inline-block whitespace-pre"
+              >
+                {ch}
+              </motion.span>
+            ))}
+          </span>
+        </motion.h1>
+
+        {/* portrait. Edges fade out via an alpha mask (not a painted-on color
+            patch) so whatever's actually behind the image — including the
+            drifting glow orbs — shows through with no seam at the corners. */}
+        <div className="relative col-start-2 row-start-1 w-full self-center sm:order-3 sm:col-start-auto sm:row-start-auto sm:mx-auto sm:max-w-110 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:mx-auto lg:max-w-none lg:self-center">
+          <Image
+            src={portrait}
+            alt="Abdul Moiz"
+            priority
+            sizes="(max-width: 640px) 45vw, (max-width: 1024px) 80vw, 45vw"
+            className="h-auto w-full select-none [-webkit-mask-composite:source-in] mask-intersect [-webkit-mask-image:radial-gradient(ellipse_82%_78%_at_50%_46%,black_85%,transparent_100%),linear-gradient(to_top,transparent_0%,black_16%)] mask-[radial-gradient(ellipse_82%_78%_at_50%_46%,black_85%,transparent_100%),linear-gradient(to_top,transparent_0%,black_16%)]"
+          />
+        </div>
+
+        {/* rest of the copy: intro line, tagline, tech stack, actions, socials */}
         <motion.div
           style={{ y: copyY, opacity: copyOpacity }}
-          className="flex flex-col items-center text-center lg:items-start lg:text-left"
+          className="col-span-2 col-start-1 row-start-2 flex flex-col items-center text-center sm:order-2 sm:col-span-1 sm:col-start-auto sm:row-start-auto lg:col-start-1 lg:row-start-2 lg:items-start lg:text-left"
         >
-          {/* name: letter-by-letter mask reveal */}
-          <h1
-            aria-label={NAME}
-            className="font-display text-5xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-7xl lg:text-[5rem]"
-          >
-            <span aria-hidden className="block overflow-hidden pb-2">
-              {NAME.split("").map((ch, i) => (
-                <motion.span
-                  key={i}
-                  initial={{ y: "110%" }}
-                  animate={{ y: 0 }}
-                  transition={{
-                    duration: 0.65,
-                    delay: INTRO_DELAY + 0.1 + i * 0.035,
-                    ease,
-                  }}
-                  className="inline-block whitespace-pre"
-                >
-                  {ch}
-                </motion.span>
-              ))}
-            </span>
-          </h1>
-
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: 0.7, delay: INTRO_DELAY + 0.7, ease }}
-            className="mt-6 h-1 w-16 bg-accent"
+            className="h-1 w-16 bg-accent"
           />
 
           <motion.div
@@ -154,23 +169,6 @@ export function Hero() {
             ))}
           </motion.div>
         </motion.div>
-
-        {/* right: static portrait. The cutout's margins are already
-            transparent; a bottom fade to the page color melts the hard
-            jeans cut-off into the background. */}
-        <div className="relative mx-auto w-full max-w-110 lg:max-w-none">
-          <Image
-            src={portrait}
-            alt="Abdul Moiz"
-            priority
-            sizes="(max-width: 1024px) 80vw, 45vw"
-            className="h-auto w-full select-none"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-background to-transparent"
-          />
-        </div>
       </div>
 
       {/* scroll indicator */}
