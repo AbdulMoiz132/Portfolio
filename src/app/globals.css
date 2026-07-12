@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --background: #14151d;
+  --background-soft: #191a23;
+  --background-alt: #20222e; /* raised band for alternating sections */
+  --panel: #221a11;
+  --surface: #1b1c26;
+  --border: #2a2b38;
+  --foreground: #f4f3ef;
+  --muted: #9c9caa;
+  --accent: #f0a93c;
+  --accent-foreground: #1b1200;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-soft: var(--background-soft);
+  --color-background-alt: var(--background-alt);
+  --color-panel: var(--panel);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-sora);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* fullpage feel: a small scroll commits to the next section; sections taller
+     than the viewport (projects stack) still scroll freely inside */
+  scroll-snap-type: y mandatory;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+
+.underline-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+}
+.underline-input:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+/* film grain overlay — kills the "flat AI gradient" look */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
