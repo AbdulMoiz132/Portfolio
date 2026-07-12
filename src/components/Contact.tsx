@@ -31,7 +31,7 @@ export function Contact() {
     <section
       id="contact"
       data-snap
-      className="relative flex min-h-screen snap-start snap-always items-center py-24 sm:py-28"
+      className="relative flex min-h-dvh snap-start snap-always items-center border-t border-border py-24 sm:py-28"
     >
       <div className="mx-auto w-full max-w-6xl px-6">
         <SectionHeading title="Let's build something" label="Contact" index="05" />

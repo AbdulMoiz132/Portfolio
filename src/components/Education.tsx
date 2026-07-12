@@ -7,7 +7,7 @@ export function Education() {
     <section
       id="education"
       data-snap
-      className="relative z-10 flex min-h-screen snap-start snap-always items-center bg-[linear-gradient(to_bottom,var(--background-alt)_0%,var(--background-alt)_58%,var(--background)_100%)] py-14 sm:py-16"
+      className="relative z-10 flex min-h-dvh snap-start snap-always items-center bg-[linear-gradient(to_bottom,var(--background-alt)_0%,var(--background-alt)_58%,var(--background)_100%)] py-14 sm:py-16"
     >
       <div className="mx-auto w-full max-w-6xl px-6">
         <SectionHeading title="Education & growth" label="Education" index="04" className="mb-8" />

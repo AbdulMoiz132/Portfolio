@@ -10,7 +10,7 @@ export function Skills() {
     <section
       id="skills"
       data-snap
-      className="relative flex min-h-screen snap-start snap-always items-center overflow-hidden bg-[linear-gradient(to_bottom,var(--background)_0%,var(--background)_58%,var(--background-alt)_100%)] py-24 sm:py-28"
+      className="relative flex min-h-dvh snap-start snap-always items-center overflow-hidden bg-[linear-gradient(to_bottom,var(--background)_0%,var(--background)_58%,var(--background-alt)_100%)] py-24 sm:py-28"
     >
       {/* playful floating tech logos — click them for a surprise */}
       <FloatingTech />

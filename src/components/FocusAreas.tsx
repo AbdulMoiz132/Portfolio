@@ -33,7 +33,7 @@ const areas = [
 
 export function FocusAreas() {
   return (
-    <section id="focus" data-snap className="flex min-h-screen snap-start snap-always items-center bg-[linear-gradient(to_bottom,var(--background-alt)_0%,var(--background-alt)_58%,var(--background)_100%)] py-4">
+    <section id="focus" data-snap className="flex min-h-dvh snap-start snap-always items-center bg-[linear-gradient(to_bottom,var(--background-alt)_0%,var(--background-alt)_58%,var(--background)_100%)] py-4">
       <motion.div
         initial="hidden"
         whileInView="show"

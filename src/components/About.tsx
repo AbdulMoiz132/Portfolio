@@ -15,7 +15,7 @@ export function About() {
     <section
       id="about"
       data-snap
-      className="relative flex min-h-screen snap-start snap-always items-center bg-[linear-gradient(to_bottom,var(--background)_0%,var(--background)_58%,var(--background-alt)_100%)] py-24 sm:py-28"
+      className="relative flex min-h-dvh snap-start snap-always items-center bg-[linear-gradient(to_bottom,var(--background)_0%,var(--background)_58%,var(--background-alt)_100%)] py-24 sm:py-28"
     >
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-6 md:grid-cols-2 md:gap-16">
         <Reveal>

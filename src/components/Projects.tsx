@@ -34,7 +34,7 @@ function ProjectCard({ project, i, total, progress }: CardProps) {
   const inner = (
     <motion.div
       style={{ scale, top: `calc(var(--card-top) + ${i * 0.5}rem)` }}
-      className="group relative grid w-full max-w-4xl origin-top grid-cols-1 gap-8 overflow-hidden rounded-2xl border border-border bg-background-soft p-8 shadow-[0_-8px_40px_rgba(0,0,0,0.35)] [--card-top:10.5rem] sm:p-9 sm:[--card-top:11.5rem] md:min-h-[min(26rem,calc(100vh-16rem))] md:grid-cols-[1.2fr_0.8fr]"
+      className="group relative grid w-full max-w-4xl origin-top grid-cols-1 gap-8 overflow-hidden rounded-2xl border border-border bg-background-soft p-8 shadow-[0_-8px_40px_rgba(0,0,0,0.35)] [--card-top:10.5rem] sm:p-9 sm:[--card-top:11.5rem] md:min-h-[min(26rem,calc(100dvh-16rem))] md:grid-cols-[1.2fr_0.8fr]"
     >
       <div className="flex flex-col">
         <div className="flex items-center gap-4">
@@ -96,7 +96,7 @@ function ProjectCard({ project, i, total, progress }: CardProps) {
   );
 
   return (
-    <div data-stack-item className="sticky top-0 flex h-screen items-start justify-center px-2 sm:px-0">
+    <div data-stack-item className="sticky top-0 flex h-dvh items-start justify-center px-2 sm:px-0">
       {project.github ? (
         <a
           href={project.github}
